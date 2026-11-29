@@ -21,13 +21,13 @@ namespace InterviewTasks.Content.AtlasReport
                 string atlasPath = AssetDatabase.GUIDToAssetPath(guids[i]);
                 EditorUtility.DisplayProgressBar("Atlas Report", atlasPath, (float)i / guids.Length);
 
-                SpriteAtlas atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(atlasPath);
+                var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(atlasPath);
                 Object[] packables = atlas.GetPackables();
                 long totalBytes = 0;
 
                 foreach (Object packable in packables)
                 {
-                    Texture2D texture = packable as Texture2D;
+                    var texture = packable as Texture2D;
 
                     if (texture == null)
                     {

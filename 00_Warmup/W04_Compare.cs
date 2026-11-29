@@ -6,21 +6,21 @@ namespace InterviewTasks.Warmup.Compare
     {
         public static void Run()
         {
-            object boxedA = 10;
-            object boxedB = 10;
+            object first = 10;
+            object second = 10;
             int number = 10;
             long bigNumber = 10;
             string text = "hello";
             string built = new string(text.ToCharArray());
-            object textAsObject = text;
-            object builtAsObject = built;
+            object firstText = text;
+            object secondText = built;
 
-            Console.WriteLine(boxedA == boxedB);
-            Console.WriteLine(boxedA.Equals(boxedB));
+            Console.WriteLine(first == second);
+            Console.WriteLine(first.Equals(second));
             Console.WriteLine(number == bigNumber);
             Console.WriteLine(number.Equals(bigNumber));
             Console.WriteLine(text == built);
-            Console.WriteLine(textAsObject == builtAsObject);
+            Console.WriteLine(firstText == secondText);
         }
     }
 }

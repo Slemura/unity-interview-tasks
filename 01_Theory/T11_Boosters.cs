@@ -13,6 +13,7 @@ namespace InterviewTasks.Theory.Boosters
     {
         public readonly List<int> History = new List<int>();
         public bool HasMoves;
+        public int HintsShown;
         public bool IsTutorial;
     }
 
@@ -72,7 +73,7 @@ namespace InterviewTasks.Theory.Boosters
                 return false;
             }
 
-            board.History.Add(-1);
+            board.HintsShown++;
             return true;
         }
     }

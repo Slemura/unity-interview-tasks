@@ -49,7 +49,7 @@ namespace InterviewTasks.Advanced.Quests
 
         public void Run(string remoteJson)
         {
-            QuestList list = JsonUtility.FromJson<QuestList>(remoteJson);
+            var list = JsonUtility.FromJson<QuestList>(remoteJson);
 
             foreach (QuestEntry entry in list.Quests)
             {

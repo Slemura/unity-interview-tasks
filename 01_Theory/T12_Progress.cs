@@ -23,6 +23,8 @@ namespace InterviewTasks.Theory.Progress
 
         private int _lastCompletedLevel;
 
+        public int LastCompletedLevel => _lastCompletedLevel;
+
         public static event Action<int> LevelCompleted = delegate { };
 
         public ProgressService(ISaveStorage storage)

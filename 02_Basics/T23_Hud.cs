@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -26,26 +25,26 @@ namespace InterviewTasks.Basics.Hud
 
     public sealed class BattleHud : MonoBehaviour
     {
-        private const float LowHealth = 20f;
-
         [SerializeField] private Text _scoreText;
         [SerializeField] private Text _aliveText;
         [SerializeField] private Image _healthIcon;
+        [SerializeField] private Transform _player;
         [SerializeField] private List<Enemy> _enemies;
 
         private readonly Dictionary<GridPosition, int> _threatByCell = new Dictionary<GridPosition, int>();
 
         private int _score;
-        private float _health = 100f;
 
         public void AddScore(int value)
         {
             _score += value;
         }
 
-        public void SetHealth(float value)
+        public int GetThreat(GridPosition cell)
         {
-            _health = value;
+            _threatByCell.TryGetValue(cell, out int threat);
+
+            return threat;
         }
 
         private void Update()
@@ -64,25 +63,13 @@ namespace InterviewTasks.Basics.Hud
 
                 if (enemy.gameObject.tag == "Boss")
                 {
-                    Renderer bossRenderer = enemy.GetComponent<Renderer>();
+                    var bossRenderer = enemy.GetComponent<Renderer>();
                     bossRenderer.material.color = Color.red;
                 }
             }
 
-            Vector3 screenPoint = Camera.main.WorldToScreenPoint(transform.position);
+            Vector3 screenPoint = Camera.main.WorldToScreenPoint(_player.position);
             _healthIcon.transform.position = screenPoint;
-
-            if (_health < LowHealth)
-            {
-                StartCoroutine(BlinkRoutine());
-            }
-        }
-
-        private IEnumerator BlinkRoutine()
-        {
-            _healthIcon.enabled = false;
-            yield return new WaitForSeconds(0.2f);
-            _healthIcon.enabled = true;
         }
     }
 }

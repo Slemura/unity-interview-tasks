@@ -43,7 +43,7 @@ namespace InterviewTasks.Theory.DailyReward
             bool canClaim = CanClaim();
 
             _claimButton.interactable = canClaim;
-            _statusText.text = canClaim ? "Claim" : "Come back tomorrow";
+            _statusText.text = canClaim == true ? "Claim" : "Come back tomorrow";
             _claimButton.onClick.AddListener(Claim);
         }
 

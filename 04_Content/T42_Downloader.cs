@@ -35,7 +35,7 @@ namespace InterviewTasks.Content.Downloader
 
                     if (idleSeconds > StallTimeoutSeconds)
                     {
-                        Addressables.Release(handle);
+                        handle.Release();
                         break;
                     }
 
