@@ -19,6 +19,11 @@ namespace InterviewTasks.Basics.Leaderboard
             LoadTabAsync(tab).Forget();
         }
 
+        public void Close()
+        {
+            Destroy(gameObject);
+        }
+
         private async UniTaskVoid LoadTabAsync(int tab)
         {
             _cancellation?.Cancel();
